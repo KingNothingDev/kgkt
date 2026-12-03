@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  [data-theme="emerald"] {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* 2026 Trending: Crisp Alabaster & Deep Emerald Pine */
+    --bg-canvas: #F6F8F9;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EFF3F5;
+    --bg-tab-rail: #E7EDF0;
+    --border-color: #DCE3E8;
+    --border-strong: #C3CFD8;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --accent-primary: #0D7A67;
+    --accent-hover: #0A6354;
+    --accent-soft: #E6F6F2;
+    --accent-soft-border: #B5E4D8;
+    --accent-text: #0A6B5A;
+    --paid-bg: #059669;
+    --unpaid-bg: #E11D48;
+  }
+
+  [data-theme="indigo"] {
+    /* 2026 Trending Executive Dark: Midnight Slate & Electric Indigo */
+    --bg-canvas: #090D16;
+    --bg-surface: #111827;
+    --bg-subtle: #182132;
+    --bg-tab-rail: #161E2E;
+    --border-color: #243044;
+    --border-strong: #334155;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #7C8CA1;
+    --accent-primary: #6366F1;
+    --accent-hover: #4F46E5;
+    --accent-soft: #1E1B4B;
+    --accent-soft-border: #3730A3;
+    --accent-text: #A5B4FC;
+    --paid-bg: #10B981;
+    --unpaid-bg: #F43F5E;
+  }
+
+  [data-theme="cobalt"] {
+    /* 2026 Trending Neo-Fintech: Arctic Zinc & Vivid Cobalt */
+    --bg-canvas: #F4F6FA;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #ECEFF5;
+    --bg-tab-rail: #E3E8F0;
+    --border-color: #D8E0EB;
+    --border-strong: #BFCBDD;
+    --text-primary: #0B1324;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --accent-primary: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --accent-soft-border: #BFDBFE;
+    --accent-text: #1D4ED8;
+    --paid-bg: #059669;
+    --unpaid-bg: #E11D48;
+  }
+
+  [data-theme="graphite"] {
+    /* 2026 Trending Editorial Modern: Clean Stone & Warm Amber Graphite */
+    --bg-canvas: #F7F7F5;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F0EFEA;
+    --bg-tab-rail: #E6E4DD;
+    --border-color: #E0DDD5;
+    --border-strong: #C9C4B8;
+    --text-primary: #18181B;
+    --text-secondary: #52525B;
+    --text-muted: #71717A;
+    --accent-primary: #B45309;
+    --accent-hover: #92400E;
+    --accent-soft: #FEF3C7;
+    --accent-soft-border: #FDE68A;
+    --accent-text: #9A4206;
+    --paid-bg: #15803D;
+    --unpaid-bg: #BE123C;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body,
+  html.dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-canvas {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
+.theme-tab-rail {
+  background-color: var(--bg-tab-rail);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-accent-text {
+  color: var(--accent-text);
+}
+
+.theme-btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.theme-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.theme-btn-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-soft-border);
+}
+
+.theme-input {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.theme-row-hover:hover {
+  background-color: var(--bg-subtle);
+}
